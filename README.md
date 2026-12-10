@@ -1,29 +1,53 @@
 # Churn_Skills
 
-TP : créer une application de prédiction du churn client avec deux skills complémentaires.
+TP : créer une application de prédiction du churn client avec l’IA générative et deux skills complémentaires.
 
-## Ressources
+## Objectif
 
-- `SKILL_besoin-vers-specification.md` : cadrage du besoin et rédaction des spécifications.
-- `SKILL_frontend-design.md` : traduction française du skill de design frontend d’Anthropic.
-- `LICENSE.txt` : licence du skill frontend-design.
+Partir d’un besoin métier, rédiger des spécifications, puis développer et tester une application permettant à une équipe métier de saisir un profil client et d’obtenir une estimation du risque de résiliation.
 
-Le fichier de données prévu est `customer_churn.csv`, dont la colonne cible est `Churn`. Son ajout à ce dépôt est en attente d’autorisation de publication.
+## Ressources fournies
 
-## 1. Cadrer le besoin
+- `customer_churn.csv` : jeu de données pédagogique ; la cible est `Churn`.
+- `.github/skills/besoin-vers-specification/SKILL.md` : entretien de cadrage et rédaction des spécifications.
+- `.github/skills/frontend-design/SKILL.md` : traduction française du skill frontend-design d’Anthropic.
+- `.github/skills/frontend-design/LICENSE.txt` : licence Apache 2.0 du skill frontend-design.
 
-> Lis et applique intégralement `SKILL_besoin-vers-specification.md`. Je souhaite créer une application permettant à une équipe métier d’identifier les clients susceptibles de résilier à partir du fichier `customer_churn.csv`. Commence par clarifier mon besoin.
+## Étape 1 — Ouvrir le projet
 
-Répondez aux questions de l’assistant, puis validez la synthèse pour obtenir `specifications.md`.
+Clonez ce dépôt et ouvrez son dossier dans votre environnement de développement avec assistant IA. Vérifiez que le CSV et les deux dossiers de skills sont accessibles.
 
-## 2. Développer l’application
+## Étape 2 — Cadrer le besoin
 
-> Lis les spécifications validées dans `specifications.md` et applique `SKILL_frontend-design.md` pour concevoir et développer l’interface. Réalise également le traitement des données et la prédiction nécessaires au parcours retenu. Explique comment lancer l’application.
+Dans le chat de l’assistant :
 
-Les skills sont fournis en Markdown à la racine : demandez explicitement à votre assistant de les lire. Le skill frontend ne prescrit pas de framework particulier.
+> Lis et applique intégralement `.github/skills/besoin-vers-specification/SKILL.md`. Je souhaite créer une application permettant à une équipe métier d’identifier les clients susceptibles de résilier à partir de `customer_churn.csv`. Commence par clarifier mon besoin.
 
-## 3. Tester
+Répondez aux questions, puis validez la synthèse. Le livrable attendu est `specifications.md`, avec le parcours utilisateur, les données, les règles de validation et les critères d’acceptation.
 
-> Teste les profils valides, les champs manquants et les valeurs invalides. Vérifie que le gestionnaire de compte vaut uniquement 0 ou 1 et que le nombre de sites est un entier. Vérifie la lisibilité des résultats et des erreurs en français.
+## Étape 3 — Examiner les données et préparer le modèle
 
-Distinguez le fonctionnement de l’application de la qualité prédictive du modèle. Évaluez ce dernier sur des données séparées de l’entraînement.
+> Examine `customer_churn.csv` à partir des spécifications validées. Explique la cible, les variables utilisables et les limites des données. Prépare un entraînement reproductible avec séparation des données d’entraînement et de test. Évite les fuites de données. Présente les métriques et leurs limites avant d’intégrer le modèle dans l’application.
+
+Les champs métier envisagés sont `Age`, `Total_Purchase`, `Account_Manager`, `Years` et `Num_Sites`. Vérifiez leur pertinence. Les noms, adresses et entreprises ne sont pas nécessaires au formulaire de ce TP. N’inventez pas d’horizon de prédiction que les données ne permettent pas d’établir. Distinguez un score du modèle d’une probabilité calibrée.
+
+## Étape 4 — Développer l’application
+
+> Lis `specifications.md` et applique `.github/skills/frontend-design/SKILL.md` pour concevoir et développer l’interface. Intègre le modèle entraîné et les validations du formulaire. Respecte les contraintes techniques retenues. Fournis les dépendances et les commandes exactes pour lancer l’application.
+
+Le skill frontend ne prescrit pas de framework. L’application doit permettre de renseigner un profil, lancer une prédiction, lire un résultat compréhensible et corriger une erreur de saisie.
+
+## Étape 5 — Tester
+
+> Teste l’application selon les critères d’acceptation. Vérifie les profils valides, les champs manquants, les valeurs non numériques et les valeurs hors limites. Vérifie que le gestionnaire de compte vaut uniquement 0 ou 1 et que le nombre de sites est un entier. Teste les erreurs de chargement du modèle et la lisibilité des messages en français. Rapporte les résultats observés et les anomalies.
+
+Dans le navigateur, vérifiez également le recalcul après modification d’un profil, la conservation des saisies après erreur, la navigation au clavier et l’affichage sur petit écran. Distinguez la recette de l’application de l’évaluation du modèle.
+
+## Livrables attendus
+
+- Spécifications validées.
+- Code de préparation des données et d’entraînement reproductible.
+- Modèle sauvegardé et compte rendu d’évaluation sur les données de test.
+- Application fonctionnelle avec formulaire, prédiction et gestion des erreurs.
+- Dépendances et instructions de lancement.
+- Résultats des tests et limites identifiées.
